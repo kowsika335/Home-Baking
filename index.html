@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Cravings – Freshly Baked Happiness</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Dancing+Script:wght@500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --pink:       #f4a7b9;
+    --pink-light: #fce4ec;
+    --pink-deep:  #e07a95;
+    --cream:      #fdf6ef;
+    --cream-dark: #f5e6d3;
+    --choco:      #5c3317;
+    --choco-mid:  #8b5e3c;
+    --choco-soft: #c4956a;
+    --white:      #fffaf7;
+    --text:       #3d2014;
+    --text-soft:  #7a5c4a;
+    --shadow:     rgba(92,51,23,.12);
+    --radius:     18px;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+  img{display:block;max-width:100%}
+  a{text-decoration:none;color:inherit}
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar{width:7px}
+  ::-webkit-scrollbar-track{background:var(--cream-dark)}
+  ::-webkit-scrollbar-thumb{background:var(--pink);border-radius:10px}
+
+  /* ── NAVBAR ── */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:1000;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 5vw;height:70px;
+    background:rgba(253,246,239,.92);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(244,167,185,.25);
+    transition:box-shadow .3s;
+  }
+  nav.scrolled{box-shadow:0 4px 30px var(--shadow)}
+  .nav-logo{
+    font-family:'Dancing Script',cursive;
+    font-size:1.8rem;color:var(--pink-deep);
+    display:flex;align-items:center;gap:.4rem;
+  }
+  .nav-logo span{font-size:1.5rem}
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{
+    font-size:.88rem;font-weight:500;letter-spacing:.04em;
+    color:var(--text-soft);transition:color .2s;position:relative;
+  }
+  .nav-links a::after{
+    content:'';position:absolute;bottom:-3px;left:0;width:0;height:2px;
+    background:var(--pink-deep);border-radius:2px;transition:width .3s;
+  }
+  .nav-links a:hover{color:var(--pink-deep)}
+  .nav-links a:hover::after{width:100%}
+  .nav-cart{
+    position:relative;cursor:pointer;font-size:1.2rem;color:var(--choco-mid);
+    transition:transform .2s;
+  }
+  .nav-cart:hover{transform:scale(1.15)}
+  .cart-count{
+    position:absolute;top:-8px;right:-8px;
+    background:var(--pink-deep);color:#fff;
+    font-size:.65rem;font-weight:700;
+    width:18px;height:18px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+  .hamburger span{width:24px;height:2px;background:var(--choco-mid);border-radius:2px;transition:.3s}
+  .mobile-menu{
+    display:none;position:fixed;top:70px;left:0;right:0;
+    background:rgba(253,246,239,.98);backdrop-filter:blur(20px);
+    z-index:999;padding:1.5rem 5vw 2rem;
+    border-bottom:1px solid var(--pink-light);
+  }
+  .mobile-menu.open{display:block}
+  .mobile-menu ul{list-style:none;display:flex;flex-direction:column;gap:1.2rem}
+  .mobile-menu a{font-size:1.1rem;font-weight:500;color:var(--text-soft)}
+
+  /* ── HERO ── */
+  #home{
+    min-height:100vh;display:flex;align-items:center;
+    padding:100px 5vw 60px;
+    background:
+      radial-gradient(ellipse 70% 60% at 80% 50%, rgba(244,167,185,.28) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 10% 80%, rgba(196,149,106,.18) 0%, transparent 60%),
+      var(--cream);
+    position:relative;overflow:hidden;
+  }
+  .hero-inner{
+    display:grid;grid-template-columns:1fr 1fr;gap:4rem;
+    align-items:center;max-width:1200px;margin:0 auto;width:100%;
+  }
+  .hero-text{animation:fadeUp .9s ease both}
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:.5rem;
+    background:var(--pink-light);color:var(--pink-deep);
+    font-size:.78rem;font-weight:600;letter-spacing:.08em;
+    padding:.35rem 1rem;border-radius:50px;
+    margin-bottom:1.4rem;text-transform:uppercase;
+  }
+  .hero-badge i{font-size:.75rem}
+  .hero-text h1{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(2.4rem,5vw,3.8rem);line-height:1.18;
+    color:var(--choco);margin-bottom:1.2rem;
+  }
+  .hero-text h1 em{color:var(--pink-deep);font-style:italic}
+  .hero-sub{
+    font-family:'Dancing Script',cursive;
+    font-size:1.3rem;color:var(--choco-mid);margin-bottom:1rem;
+  }
+  .hero-text p{
+    font-size:1rem;line-height:1.75;color:var(--text-soft);
+    max-width:440px;margin-bottom:2rem;
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:.5rem;
+    padding:.85rem 2rem;border-radius:50px;
+    font-size:.9rem;font-weight:600;cursor:pointer;
+    transition:transform .2s,box-shadow .2s,background .2s;
+    border:none;
+  }
+  .btn-primary{
+    background:var(--pink-deep);color:#fff;
+    box-shadow:0 6px 24px rgba(224,122,149,.35);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(224,122,149,.45)}
+  .btn-outline{
+    background:transparent;color:var(--choco);
+    border:2px solid var(--choco-soft);margin-left:1rem;
+  }
+  .btn-outline:hover{background:var(--choco);color:#fff}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
+  .hero-img-wrap{
+    position:relative;animation:fadeRight .9s ease both;
+    display:flex;justify-content:center;
+  }
+  .hero-img-blob{
+    width:100%;max-width:480px;
+    background:
+      linear-gradient(135deg,var(--pink-light) 0%,var(--cream-dark) 60%,rgba(196,149,106,.25) 100%);
+    border-radius:62% 38% 46% 54% / 55% 42% 58% 45%;
+    padding:2.5rem;position:relative;
+    box-shadow:0 20px 60px rgba(92,51,23,.12);
+  }
+  .hero-img-blob img{
+    border-radius:52% 48% 44% 56% / 52% 46% 54% 48%;
+    width:100%;aspect-ratio:1;object-fit:cover;
+  }
+  .hero-float{
+    position:absolute;background:#fff;border-radius:16px;
+    padding:.65rem 1.1rem;box-shadow:0 8px 30px var(--shadow);
+    font-size:.8rem;font-weight:600;
+  }
+  .hero-float.f1{top:8%;right:-8%;color:var(--pink-deep)}
+  .hero-float.f2{bottom:10%;left:-8%;color:var(--choco)}
+  .hero-float i{margin-right:.4rem}
+  .hero-scroll{
+    position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:.4rem;
+    font-size:.73rem;color:var(--text-soft);letter-spacing:.08em;text-transform:uppercase;
+    animation:bounce 2s infinite;cursor:pointer;
+  }
+  .hero-scroll i{font-size:1.1rem;color:var(--pink-deep)}
+
+  /* ── WHY CHOOSE US ── */
+  #why{
+    padding:90px 5vw;
+    background:linear-gradient(180deg,var(--cream) 0%,var(--pink-light) 100%);
+  }
+  .section-label{
+    text-align:center;
+    font-family:'Dancing Script',cursive;
+    font-size:1.3rem;color:var(--pink-deep);margin-bottom:.5rem;
+  }
+  .section-title{
+    text-align:center;
+    font-family:'Playfair Display',serif;
+    font-size:clamp(1.8rem,3vw,2.6rem);color:var(--choco);
+    margin-bottom:3.5rem;
+  }
+  .section-title span{color:var(--pink-deep)}
+  .why-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:2rem;max-width:1100px;margin:0 auto;
+  }
+  .why-card{
+    background:#fff;border-radius:var(--radius);
+    padding:2.2rem 1.8rem;text-align:center;
+    box-shadow:0 6px 30px var(--shadow);
+    transition:transform .3s,box-shadow .3s;
+    position:relative;overflow:hidden;
+  }
+  .why-card::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:4px;
+    background:linear-gradient(90deg,var(--pink),var(--choco-soft));
+  }
+  .why-card:hover{transform:translateY(-6px);box-shadow:0 18px 50px var(--shadow)}
+  .why-icon{
+    width:64px;height:64px;border-radius:50%;
+    background:var(--pink-light);display:flex;align-items:center;justify-content:center;
+    margin:0 auto 1.2rem;font-size:1.6rem;
+  }
+  .why-card h3{
+    font-family:'Playfair Display',serif;font-size:1.1rem;
+    color:var(--choco);margin-bottom:.5rem;
+  }
+  .why-card p{font-size:.85rem;color:var(--text-soft);line-height:1.65}
+
+  /* ── ABOUT ── */
+  #about{
+    padding:100px 5vw;
+    background:var(--cream-dark);
+  }
+  .about-inner{
+    display:grid;grid-template-columns:1fr 1fr;gap:5rem;
+    align-items:center;max-width:1100px;margin:0 auto;
+  }
+  .about-img-wrap{position:relative}
+  .about-img-frame{
+    border-radius:40% 60% 55% 45% / 45% 55% 45% 55%;
+    overflow:hidden;
+    box-shadow:0 20px 60px var(--shadow);
+  }
+  .about-img-frame img{width:100%;aspect-ratio:.85;object-fit:cover}
+  .about-badge{
+    position:absolute;bottom:-20px;right:-20px;
+    background:var(--pink-deep);color:#fff;
+    border-radius:50%;width:110px;height:110px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;box-shadow:0 8px 30px rgba(224,122,149,.4);
+    font-size:.72rem;font-weight:600;line-height:1.3;
+  }
+  .about-badge strong{font-size:1.5rem;font-family:'Playfair Display',serif;display:block}
+  .about-text h2{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(1.7rem,3vw,2.4rem);color:var(--choco);
+    margin-bottom:1.2rem;
+  }
+  .about-text p{font-size:.95rem;line-height:1.85;color:var(--text-soft);margin-bottom:1rem}
+  .about-tags{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
+  .tag{
+    background:var(--pink-light);color:var(--pink-deep);
+    padding:.3rem .9rem;border-radius:50px;
+    font-size:.78rem;font-weight:600;
+  }
+
+  /* ── PRODUCTS / MENU ── */
+  #menu{padding:100px 5vw;background:var(--cream)}
+  .menu-tabs{
+    display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-bottom:3rem;
+  }
+  .tab{
+    padding:.55rem 1.4rem;border-radius:50px;
+    font-size:.85rem;font-weight:600;cursor:pointer;
+    border:2px solid var(--pink-light);color:var(--text-soft);
+    background:#fff;transition:.25s;
+  }
+  .tab.active,.tab:hover{
+    background:var(--pink-deep);color:#fff;border-color:var(--pink-deep);
+  }
+  .products-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:2rem;max-width:1200px;margin:0 auto;
+  }
+  .product-card{
+    background:#fff;border-radius:var(--radius);
+    overflow:hidden;box-shadow:0 6px 28px var(--shadow);
+    transition:transform .3s,box-shadow .3s;
+    animation:fadeUp .6s ease both;
+  }
+  .product-card:hover{transform:translateY(-8px);box-shadow:0 22px 55px var(--shadow)}
+  .product-card[data-cat="cake"]:hover .product-img-wrap{background:linear-gradient(135deg,#fce4ec,#f8bbd0)}
+  .product-card[data-cat="cupcake"]:hover .product-img-wrap{background:linear-gradient(135deg,#fce4ec,#fdd9e3)}
+  .product-card[data-cat="brownie"]:hover .product-img-wrap{background:linear-gradient(135deg,#ede0d4,#d4a574)}
+  .product-card[data-cat="lava"]:hover .product-img-wrap{background:linear-gradient(135deg,#3d1a00,#7b3f00)}
+  .product-img-wrap{
+    position:relative;overflow:hidden;
+    background:var(--cream-dark);
+    transition:background .4s;
+  }
+  .product-img-wrap img{
+    width:100%;height:220px;object-fit:cover;
+    transition:transform .4s;
+  }
+  .product-card:hover .product-img-wrap img{transform:scale(1.07)}
+  .product-badge{
+    position:absolute;top:12px;left:12px;
+    background:var(--pink-deep);color:#fff;
+    font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    padding:.25rem .75rem;border-radius:50px;
+  }
+  .product-body{padding:1.4rem}
+  .product-emoji{font-size:1.3rem;margin-bottom:.3rem}
+  .product-body h3{
+    font-family:'Playfair Display',serif;
+    font-size:1.1rem;color:var(--choco);margin-bottom:.4rem;
+  }
+  .product-body p{font-size:.82rem;color:var(--text-soft);line-height:1.6;margin-bottom:1rem}
+  .product-footer{display:flex;align-items:center;justify-content:space-between}
+  .price{
+    font-family:'Playfair Display',serif;
+    font-size:1.25rem;font-weight:700;color:var(--choco);
+  }
+  .price span{font-size:.75rem;font-weight:400;color:var(--text-soft)}
+  .add-btn{
+    background:var(--pink-light);color:var(--pink-deep);
+    border:none;border-radius:50px;
+    padding:.45rem 1.1rem;font-size:.82rem;font-weight:700;
+    cursor:pointer;transition:.25s;display:flex;align-items:center;gap:.4rem;
+  }
+  .add-btn:hover{background:var(--pink-deep);color:#fff}
+  .add-btn.added{background:#27ae60;color:#fff}
+
+  /* ── GALLERY ── */
+  #gallery{
+    padding:100px 5vw;
+    background:linear-gradient(180deg,var(--cream) 0%,var(--cream-dark) 100%);
+  }
+  .gallery-grid{
+    columns:4;column-gap:1.2rem;
+    max-width:1200px;margin:0 auto;
+  }
+  .gallery-item{
+    break-inside:avoid;margin-bottom:1.2rem;
+    border-radius:var(--radius);overflow:hidden;
+    position:relative;cursor:pointer;
+    box-shadow:0 4px 20px var(--shadow);
+  }
+  .gallery-item img{
+    width:100%;display:block;
+    transition:transform .4s;
+  }
+  .gallery-item:hover img{transform:scale(1.07)}
+  .gallery-overlay{
+    position:absolute;inset:0;
+    background:linear-gradient(135deg,rgba(224,122,149,.7),rgba(92,51,23,.5));
+    opacity:0;transition:opacity .3s;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.8rem;color:#fff;
+  }
+  .gallery-item:hover .gallery-overlay{opacity:1}
+
+  /* ── ORDER ── */
+  #order{
+    padding:100px 5vw;
+    background:linear-gradient(135deg,var(--pink-light) 0%,var(--cream) 100%);
+  }
+  .order-inner{
+    display:grid;grid-template-columns:1fr 1fr;gap:4rem;
+    align-items:start;max-width:1100px;margin:0 auto;
+  }
+  .order-info h2{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(1.7rem,3vw,2.4rem);color:var(--choco);
+    margin-bottom:1rem;
+  }
+  .order-info p{font-size:.95rem;line-height:1.75;color:var(--text-soft);margin-bottom:1.5rem}
+  .order-steps{list-style:none;display:flex;flex-direction:column;gap:1rem}
+  .order-step{
+    display:flex;align-items:flex-start;gap:1rem;
+    background:#fff;border-radius:14px;padding:1rem 1.2rem;
+    box-shadow:0 4px 18px var(--shadow);
+  }
+  .step-num{
+    width:32px;height:32px;border-radius:50%;flex-shrink:0;
+    background:var(--pink-deep);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:.8rem;
+  }
+  .order-step p{font-size:.85rem;color:var(--text-soft);line-height:1.55}
+  .order-step strong{color:var(--choco);display:block;margin-bottom:.2rem}
+  .order-form{background:#fff;border-radius:24px;padding:2.5rem;box-shadow:0 10px 50px var(--shadow)}
+  .form-group{margin-bottom:1.4rem}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  label{
+    display:block;font-size:.8rem;font-weight:600;
+    color:var(--choco-mid);margin-bottom:.45rem;letter-spacing:.03em;
+  }
+  input,select,textarea{
+    width:100%;padding:.75rem 1rem;
+    border:2px solid var(--cream-dark);border-radius:12px;
+    font-family:'DM Sans',sans-serif;font-size:.9rem;color:var(--text);
+    background:var(--cream);transition:border-color .25s,box-shadow .25s;outline:none;
+  }
+  input:focus,select:focus,textarea:focus{
+    border-color:var(--pink);
+    box-shadow:0 0 0 4px rgba(244,167,185,.2);
+  }
+  textarea{resize:vertical;min-height:90px}
+  .order-submit{
+    width:100%;padding:1rem;
+    background:linear-gradient(135deg,var(--pink-deep),var(--choco-mid));
+    color:#fff;border:none;border-radius:50px;
+    font-size:1rem;font-weight:700;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:.6rem;
+    transition:transform .2s,box-shadow .2s;
+    box-shadow:0 8px 28px rgba(224,122,149,.35);
+  }
+  .order-submit:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(224,122,149,.45)}
+  .whatsapp-btn{
+    width:100%;padding:.9rem;margin-top:.8rem;
+    background:#25d366;color:#fff;border:none;border-radius:50px;
+    font-size:.95rem;font-weight:700;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:.6rem;
+    transition:transform .2s,box-shadow .2s;
+    box-shadow:0 8px 28px rgba(37,211,102,.3);
+  }
+  .whatsapp-btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(37,211,102,.4)}
+
+  /* ── CONTACT ── */
+  #contact{
+    padding:100px 5vw;
+    background:var(--choco);
+    position:relative;overflow:hidden;
+  }
+  #contact::before{
+    content:'';position:absolute;top:-100px;right:-100px;
+    width:400px;height:400px;border-radius:50%;
+    background:rgba(244,167,185,.08);
+  }
+  #contact::after{
+    content:'';position:absolute;bottom:-80px;left:-80px;
+    width:300px;height:300px;border-radius:50%;
+    background:rgba(196,149,106,.1);
+  }
+  .contact-inner{
+    max-width:1000px;margin:0 auto;
+    display:grid;grid-template-columns:1.2fr 1fr;gap:5rem;align-items:center;
+    position:relative;z-index:1;
+  }
+  .contact-left h2{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(1.8rem,3vw,2.6rem);
+    color:var(--cream);margin-bottom:.8rem;
+  }
+  .contact-left .tagline{
+    font-family:'Dancing Script',cursive;
+    font-size:1.3rem;color:var(--pink);margin-bottom:1.5rem;
+  }
+  .contact-left p{font-size:.9rem;color:rgba(253,246,239,.65);line-height:1.8;margin-bottom:2rem}
+  .contact-links{display:flex;flex-direction:column;gap:1rem}
+  .contact-link{
+    display:flex;align-items:center;gap:1rem;
+    background:rgba(255,255,255,.07);border-radius:14px;
+    padding:1rem 1.2rem;transition:.25s;cursor:pointer;
+    border:1px solid rgba(244,167,185,.15);
+  }
+  .contact-link:hover{background:rgba(244,167,185,.15);transform:translateX(4px)}
+  .cl-icon{
+    width:42px;height:42px;border-radius:50%;
+    background:var(--pink-deep);display:flex;align-items:center;justify-content:center;
+    font-size:1rem;color:#fff;flex-shrink:0;
+  }
+  .cl-info strong{display:block;color:var(--cream);font-size:.85rem;margin-bottom:.15rem}
+  .cl-info span{color:rgba(253,246,239,.6);font-size:.8rem}
+  .contact-right{
+    background:rgba(255,255,255,.06);border-radius:24px;
+    padding:2.5rem;border:1px solid rgba(244,167,185,.15);
+    text-align:center;
+  }
+  .contact-right h3{
+    font-family:'Playfair Display',serif;
+    color:var(--cream);font-size:1.4rem;margin-bottom:.6rem;
+  }
+  .contact-right p{color:rgba(253,246,239,.55);font-size:.85rem;margin-bottom:1.8rem;line-height:1.7}
+  .social-btns{display:flex;flex-direction:column;gap:.8rem}
+  .social-btn{
+    display:flex;align-items:center;justify-content:center;gap:.7rem;
+    padding:.85rem;border-radius:50px;
+    font-weight:700;font-size:.9rem;cursor:pointer;border:none;
+    transition:transform .2s,box-shadow .2s;
+  }
+  .social-btn.wa{background:#25d366;color:#fff;box-shadow:0 6px 20px rgba(37,211,102,.3)}
+  .social-btn.ig{
+    background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af);
+    color:#fff;box-shadow:0 6px 20px rgba(221,42,123,.3);
+  }
+  .social-btn:hover{transform:translateY(-2px)}
+  .hearts{
+    display:flex;justify-content:center;gap:.4rem;margin-top:2rem;
+    font-size:1.1rem;animation:pulse 2s ease-in-out infinite;
+  }
+
+  /* ── CART SIDEBAR ── */
+  .cart-overlay{
+    position:fixed;inset:0;background:rgba(61,32,20,.45);
+    z-index:1999;opacity:0;pointer-events:none;transition:opacity .3s;
+    backdrop-filter:blur(3px);
+  }
+  .cart-overlay.open{opacity:1;pointer-events:all}
+  .cart-sidebar{
+    position:fixed;top:0;right:-420px;bottom:0;width:380px;
+    background:var(--cream);z-index:2000;
+    padding:1.5rem;transition:right .35s cubic-bezier(.4,0,.2,1);
+    overflow-y:auto;display:flex;flex-direction:column;
+    box-shadow:-10px 0 60px rgba(92,51,23,.18);
+  }
+  .cart-sidebar.open{right:0}
+  .cart-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem}
+  .cart-header h3{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--choco)}
+  .cart-close{
+    width:36px;height:36px;border-radius:50%;background:var(--pink-light);border:none;
+    cursor:pointer;font-size:1rem;color:var(--pink-deep);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .cart-items{flex:1}
+  .cart-empty{text-align:center;padding:3rem 1rem;color:var(--text-soft)}
+  .cart-empty i{font-size:3rem;color:var(--pink-light);margin-bottom:1rem}
+  .cart-item{
+    display:flex;gap:1rem;padding:1rem;background:#fff;
+    border-radius:14px;margin-bottom:.8rem;
+    box-shadow:0 3px 14px var(--shadow);
+  }
+  .ci-img{width:60px;height:60px;border-radius:10px;object-fit:cover;flex-shrink:0}
+  .ci-info{flex:1}
+  .ci-info h4{font-size:.85rem;font-weight:600;color:var(--choco);margin-bottom:.15rem}
+  .ci-info p{font-size:.78rem;color:var(--pink-deep);font-weight:700}
+  .ci-qty{display:flex;align-items:center;gap:.5rem;margin-top:.4rem}
+  .qty-btn{
+    width:24px;height:24px;border-radius:50%;border:none;
+    background:var(--pink-light);color:var(--pink-deep);
+    cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;
+    transition:.2s;
+  }
+  .qty-btn:hover{background:var(--pink-deep);color:#fff}
+  .qty-num{font-size:.85rem;font-weight:600;color:var(--choco);min-width:20px;text-align:center}
+  .remove-item{background:none;border:none;color:#ccc;cursor:pointer;font-size:.85rem;transition:.2s}
+  .remove-item:hover{color:#e74c3c}
+  .cart-footer{border-top:2px dashed var(--cream-dark);padding-top:1.2rem;margin-top:1rem}
+  .cart-total{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-bottom:1.2rem;
+  }
+  .cart-total span{color:var(--text-soft);font-size:.9rem}
+  .cart-total strong{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--choco)}
+  .cart-checkout{
+    width:100%;padding:.9rem;background:linear-gradient(135deg,var(--pink-deep),var(--choco-mid));
+    color:#fff;border:none;border-radius:50px;
+    font-size:.95rem;font-weight:700;cursor:pointer;
+    transition:transform .2s;
+  }
+  .cart-checkout:hover{transform:translateY(-2px)}
+  .cart-wa{
+    width:100%;padding:.8rem;margin-top:.6rem;
+    background:#25d366;color:#fff;border:none;border-radius:50px;
+    font-size:.9rem;font-weight:700;cursor:pointer;
+    transition:transform .2s;display:flex;align-items:center;justify-content:center;gap:.5rem;
+  }
+  .cart-wa:hover{transform:translateY(-2px)}
+
+  /* ── FOOTER ── */
+  footer{
+    background:var(--choco);color:rgba(253,246,239,.6);
+    text-align:center;padding:2rem 5vw;font-size:.82rem;
+  }
+  footer span{color:var(--pink)}
+  .footer-logo{
+    font-family:'Dancing Script',cursive;
+    font-size:1.6rem;color:var(--cream);
+    margin-bottom:.6rem;
+  }
+
+  /* ── TOAST ── */
+  .toast{
+    position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(80px);
+    background:var(--choco);color:#fff;
+    padding:.75rem 1.5rem;border-radius:50px;
+    font-size:.85rem;font-weight:600;
+    box-shadow:0 8px 30px rgba(0,0,0,.2);
+    z-index:3000;transition:transform .35s cubic-bezier(.34,1.56,.64,1);
+    display:flex;align-items:center;gap:.5rem;
+    pointer-events:none;
+  }
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  .toast i{color:var(--pink)}
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes fadeRight{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+  @keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:900px){
+    .hero-inner,.about-inner,.order-inner,.contact-inner{grid-template-columns:1fr;gap:3rem}
+    .hero-img-wrap{order:-1}
+    .about-img-wrap{order:-1}
+    .gallery-grid{columns:3}
+    .form-row{grid-template-columns:1fr}
+  }
+  @media(max-width:640px){
+    .nav-links{display:none}
+    .hamburger{display:flex}
+    .gallery-grid{columns:2}
+    .btn-outline{margin-left:0}
+    .hero-float.f1,.hero-float.f2{display:none}
+  }
+  @media(max-width:420px){
+    .gallery-grid{columns:1}
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAVBAR ─── -->
+<nav id="navbar">
+  <a class="nav-logo" href="#home"><span>🧁</span> Sweet Cravings</a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#order">Order</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:1.2rem">
+    <div class="nav-cart" id="cartBtn" onclick="toggleCart()">
+      <i class="fas fa-shopping-bag"></i>
+      <span class="cart-count" id="cartCount">0</span>
+    </div>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#home" onclick="toggleMenu()">🏠 Home</a></li>
+    <li><a href="#about" onclick="toggleMenu()">🌸 About</a></li>
+    <li><a href="#menu" onclick="toggleMenu()">🧁 Menu</a></li>
+    <li><a href="#gallery" onclick="toggleMenu()">📸 Gallery</a></li>
+    <li><a href="#order" onclick="toggleMenu()">📦 Order</a></li>
+    <li><a href="#contact" onclick="toggleMenu()">📞 Contact</a></li>
+  </ul>
+</div>
+
+<!-- ─── CART SIDEBAR ─── -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>🛍 Your Cart</h3>
+    <button class="cart-close" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <i class="fas fa-cookie-bite"></i>
+      <p>Your cart is empty.<br>Add something sweet!</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span>Total</span>
+      <strong id="cartTotal">₹0</strong>
+    </div>
+    <button class="cart-checkout" onclick="checkoutWhatsApp()">Place Order</button>
+    <button class="cart-wa" onclick="checkoutWhatsApp()">
+      <i class="fab fa-whatsapp"></i> Order via WhatsApp
+    </button>
+  </div>
+</div>
+
+<!-- ─── HERO ─── -->
+<section id="home">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge"><i class="fas fa-heart"></i> 100% Homemade Goodness</div>
+      <div class="hero-sub">Welcome to Sweet Cravings</div>
+      <h1>Freshly Baked <em>Happiness</em> at Your Doorstep</h1>
+      <p>Every bite tells a story of love, fresh ingredients, and artisan craftsmanship — made right from the warmth of our home kitchen, delivered to yours.</p>
+      <div class="hero-ctas">
+        <a href="#menu" class="btn btn-primary"><i class="fas fa-cookie"></i> Explore Menu</a>
+        <a href="#order" class="btn btn-outline"><i class="fas fa-phone"></i> Order Now</a>
+      </div>
+    </div>
+    <div class="hero-img-wrap">
+      <div class="hero-img-blob">
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500&q=80" alt="Beautiful Cake">
+      </div>
+      <div class="hero-float f1"><i class="fas fa-star" style="color:#f4a7b9"></i> Fresh Daily</div>
+      <div class="hero-float f2"><i class="fas fa-heart"></i> Made with Love</div>
+    </div>
+  </div>
+  <div class="hero-scroll" onclick="document.getElementById('why').scrollIntoView({behavior:'smooth'})">
+    <span>Scroll Down</span>
+    <i class="fas fa-chevron-down"></i>
+  </div>
+</section>
+
+<!-- ─── WHY CHOOSE US ─── -->
+<section id="why">
+  <div class="section-label">Our Promise</div>
+  <h2 class="section-title">Why Choose <span>Sweet Cravings?</span></h2>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-icon">🏠</div>
+      <h3>100% Homemade</h3>
+      <p>Crafted with care in our home kitchen, every product carries the authentic homemade touch you can truly taste.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">🌿</div>
+      <h3>Fresh Ingredients</h3>
+      <p>We source only the finest, freshest ingredients — no artificial preservatives, just pure, wholesome goodness.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">🎂</div>
+      <h3>Custom Orders</h3>
+      <p>Special occasion? We take custom orders for birthdays, anniversaries, and every sweet celebration in between.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">❤️</div>
+      <h3>Made with Love</h3>
+      <p>Each bake is infused with genuine passion for the art of baking — you can feel the love in every single bite.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ABOUT ─── -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-img-wrap reveal">
+      <div class="about-img-frame">
+        <img src="https://images.unsplash.com/photo-1607478900766-efe13248b125?w=500&q=80" alt="Home Baker">
+      </div>
+      <div class="about-badge"><strong>5+</strong>Years of<br>Baking ❤️</div>
+    </div>
+    <div class="about-text reveal">
+      <div class="section-label">Our Story</div>
+      <h2>A Passion for Baking, A Gift of Joy</h2>
+      <p>Sweet Cravings was born from a simple love — the love of baking for family and friends. What started as weekend experiments in a cozy home kitchen slowly blossomed into a heartfelt business driven by the joy on people's faces with every bite.</p>
+      <p>Our baker Kowsika brings years of experience and an unwavering commitment to quality. Every recipe is crafted with care, tested multiple times, and perfected with passion before it reaches your table.</p>
+      <p>We maintain the highest standards of hygiene, preparing everything fresh to order in a clean, homely environment — because your trust means everything to us.</p>
+      <div class="about-tags">
+        <span class="tag">✨ Hygienic Kitchen</span>
+        <span class="tag">🧁 Fresh to Order</span>
+        <span class="tag">🎁 Gift Packaging</span>
+        <span class="tag">🚚 Home Delivery</span>
+        <span class="tag">💌 Custom Flavors</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MENU ─── -->
+<section id="menu">
+  <div class="section-label">Our Specialties</div>
+  <h2 class="section-title">Sweet <span>Creations</span></h2>
+  <div class="menu-tabs">
+    <button class="tab active" onclick="filterProducts('all',this)">All Items</button>
+    <button class="tab" onclick="filterProducts('cake',this)">🎂 Cakes</button>
+    <button class="tab" onclick="filterProducts('cupcake',this)">🧁 Cupcakes</button>
+    <button class="tab" onclick="filterProducts('brownie',this)">🍫 Brownies</button>
+    <button class="tab" onclick="filterProducts('lava',this)">🌋 Lava Brownies</button>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- ─── GALLERY ─── -->
+<section id="gallery">
+  <div class="section-label">Visual Delights</div>
+  <h2 class="section-title">Our <span>Gallery</span></h2>
+  <div class="gallery-grid">
+    <div class="gallery-item reveal">
+      <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400&q=80" alt="Cake">
+      <div class="gallery-overlay"><i class="fas fa-heart"></i></div>
+    </div>
+    <div class="gallery-item reveal">
+      <img src="https://images.unsplash.com/photo-1587848596978-ad71f55e5fa3?w=400&q=80" alt="Cupcakes">
+      <div class="gallery-overlay"><i class="fas fa-heart"></i></div>
+    </div>
+    <div class="gallery-item reveal">
+      <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=400&q=80" alt="Brownie">
+      <div class="gallery-overlay"><i class="fas fa-heart"></i></div>
+    </div>
+    <div class="gallery-item reveal">
+      <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&q=80" alt="Layered Cake">
+      <div class="gallery-overlay"><i class="fas fa-heart"></i></div>
+    </div>
+    <div class="gallery-item reveal">
+      <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=400&q=80" alt="Red Velvet">
+      <div class="gallery-overlay"><i class="fas fa-heart"></i></div>
+    </div>
+    <div class="gallery-item reveal">
+      <img src="https://images.unsplash.com/photo-1611293388250-580b08c4a145?w=400&q=80" alt="Assorted">
+      <div class="gallery-overlay"><i class="fas fa-heart"></i></div>
+    </div>
+    <div class="gallery-item reveal">
+      <img src="https://images.unsplash.com/photo-1587131782738-de30ea91a542?w=400&q=80" alt="Cupcakes tray">
+      <div class="gallery-overlay"><i class="fas fa-heart"></i></div>
+    </div>
+    <div class="gallery-item reveal">
+      <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=400&q=80" alt="Chocolate Cake">
+      <div class="gallery-overlay"><i class="fas fa-heart"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ORDER ─── -->
+<section id="order">
+  <div class="section-label">Place Your Order</div>
+  <h2 class="section-title">Order <span>Your Treat</span></h2>
+  <div class="order-inner">
+    <div class="order-info reveal">
+      <h2>Simple, Sweet, Delivered 🎀</h2>
+      <p>Placing an order is as easy as 1-2-3. Fill in your details, choose your favourites, and we'll have your freshly baked goodies ready for you!</p>
+      <ul class="order-steps">
+        <li class="order-step">
+          <div class="step-num">1</div>
+          <p><strong>Choose Your Treats</strong>Select from our delicious menu — cakes, cupcakes, brownies & more.</p>
+        </li>
+        <li class="order-step">
+          <div class="step-num">2</div>
+          <p><strong>Fill the Form</strong>Provide your name, phone, address & any custom requests.</p>
+        </li>
+        <li class="order-step">
+          <div class="step-num">3</div>
+          <p><strong>Get Delivered</strong>We'll confirm via WhatsApp and deliver fresh to your doorstep!</p>
+        </li>
+      </ul>
+    </div>
+    <div class="order-form reveal">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name *</label>
+          <input type="text" id="oName" placeholder="Enter your name">
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" id="oPhone" placeholder="+91 00000 00000">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Delivery Address *</label>
+        <input type="text" id="oAddress" placeholder="Your full address">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Product</label>
+          <select id="oProduct">
+            <option value="">Select a product</option>
+            <option>🎂 Chocolate Cake</option>
+            <option>🎂 Vanilla Cake</option>
+            <option>🎂 Red Velvet Cake</option>
+            <option>🧁 Cupcakes (Assorted)</option>
+            <option>🍫 Classic Brownies</option>
+            <option>🍫 Walnut Brownies</option>
+            <option>🌋 Lava Brownie Special</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Quantity</label>
+          <input type="number" id="oQty" placeholder="1" min="1" value="1">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Custom Request / Message</label>
+        <textarea id="oMsg" placeholder="Any flavour customisation, dedication message, occasion details..."></textarea>
+      </div>
+      <button class="order-submit" onclick="submitOrder()">
+        <i class="fas fa-paper-plane"></i> Send Order Request
+      </button>
+      <button class="whatsapp-btn" onclick="whatsappOrder()">
+        <i class="fab fa-whatsapp"></i> Order via WhatsApp Directly
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-left reveal">
+      <h2>Let's Stay Connected 🎀</h2>
+      <div class="tagline">We'd love to hear from you!</div>
+      <p>Have a question about a custom order? Want to check availability? Reach out to us through any of the channels below — we're always happy to help.</p>
+      <div class="contact-links">
+        <div class="contact-link" onclick="window.open('tel:6374186582')">
+          <div class="cl-icon"><i class="fas fa-phone"></i></div>
+          <div class="cl-info">
+            <strong>Call / WhatsApp Us</strong>
+            <span>+91 63741 86582</span>
+          </div>
+        </div>
+        <div class="contact-link" onclick="window.open('https://instagram.com/__kowsika__venkatesh','_blank')">
+          <div class="cl-icon"><i class="fab fa-instagram"></i></div>
+          <div class="cl-info">
+            <strong>Follow on Instagram</strong>
+            <span>@__kowsika__venkatesh</span>
+          </div>
+        </div>
+        <div class="contact-link">
+          <div class="cl-icon"><i class="fas fa-home"></i></div>
+          <div class="cl-info">
+            <strong>Home Bakery</strong>
+            <span>Tamil Nadu, India 🇮🇳</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-right reveal">
+      <h3>Quick Reach</h3>
+      <p>Tap below to connect with us instantly on your favourite platform. We respond quickly!</p>
+      <div class="social-btns">
+        <button class="social-btn wa" onclick="window.open('https://wa.me/916374186582?text=Hi%20Sweet%20Cravings!%20I%20want%20to%20place%20an%20order%20🧁','_blank')">
+          <i class="fab fa-whatsapp fa-lg"></i> Chat on WhatsApp
+        </button>
+        <button class="social-btn ig" onclick="window.open('https://instagram.com/__kowsika__venkatesh','_blank')">
+          <i class="fab fa-instagram fa-lg"></i> Visit Instagram
+        </button>
+      </div>
+      <div class="hearts">❤️ 🧁 🎂 🍫 ❤️</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-logo">🧁 Sweet Cravings</div>
+  <p>Made with <span>❤️</span> by Kowsika &bull; Home Bakery, Tamil Nadu</p>
+  <p style="margin-top:.4rem">© 2024 Sweet Cravings. All rights reserved.</p>
+</footer>
+
+<!-- ─── TOAST ─── -->
+<div class="toast" id="toast">
+  <i class="fas fa-check-circle"></i>
+  <span id="toastMsg">Added to cart!</span>
+</div>
+
+<script>
+/* ── PRODUCT DATA ── */
+const products = [
+  {id:1, cat:'cake',    emoji:'🎂', name:'Chocolate Cake',        price:599,  badge:'Bestseller',
+   img:'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&q=80',
+   desc:'Rich, moist layers of dark chocolate sponge with silky ganache frosting — pure indulgence.'},
+  {id:2, cat:'cake',    emoji:'🎂', name:'Vanilla Dream Cake',     price:549,
+   img:'https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=400&q=80',
+   desc:'Light, fluffy vanilla sponge with fresh cream frosting and a sprinkle of fairy-tale charm.'},
+  {id:3, cat:'cake',    emoji:'🎂', name:'Red Velvet Cake',        price:649,  badge:'Popular',
+   img:'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=400&q=80',
+   desc:'Velvety red sponge with luscious cream-cheese frosting — a timeless, elegant classic.'},
+  {id:4, cat:'cupcake', emoji:'🧁', name:'Assorted Cupcakes',     price:299,  badge:'Box of 6',
+   img:'https://images.unsplash.com/photo-1587848596978-ad71f55e5fa3?w=400&q=80',
+   desc:'A delightful mix of flavours — chocolate, vanilla, strawberry & more in every charming little box.'},
+  {id:5, cat:'cupcake', emoji:'🧁', name:'Choco Swirl Cupcakes',  price:349,
+   img:'https://images.unsplash.com/photo-1587131782738-de30ea91a542?w=400&q=80',
+   desc:'Decadent chocolate cupcakes crowned with a generous swirl of chocolate buttercream frosting.'},
+  {id:6, cat:'brownie', emoji:'🍫', name:'Classic Brownies',      price:249,  badge:'6 Pcs',
+   img:'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=400&q=80',
+   desc:'Fudgy, gooey classic brownies with a crinkle-top crust — the perfect everyday indulgence.'},
+  {id:7, cat:'brownie', emoji:'🍫', name:'Walnut Brownies',       price:299,
+   img:'https://images.unsplash.com/photo-1611293388250-580b08c4a145?w=400&q=80',
+   desc:'Our classic brownie loaded with crunchy walnuts for that perfect texture contrast in every bite.'},
+  {id:8, cat:'lava',    emoji:'🌋', name:'Lava Brownie Special',  price:199,  badge:'Must Try!',
+   img:'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400&q=80',
+   desc:'Warm, molten chocolate brownie with a gooey lava centre — best served warm. A true showstopper!'},
+];
+
+/* ── CART STATE ── */
+let cart = [];
+
+function renderProducts(filter='all'){
+  const grid = document.getElementById('productsGrid');
+  const list = filter==='all' ? products : products.filter(p=>p.cat===filter);
+  grid.innerHTML = list.map((p,i)=>`
+    <div class="product-card" data-cat="${p.cat}" style="animation-delay:${i*.08}s">
+      <div class="product-img-wrap">
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        ${p.badge?`<div class="product-badge">${p.badge}</div>`:''}
+      </div>
+      <div class="product-body">
+        <div class="product-emoji">${p.emoji}</div>
+        <h3>${p.name}</h3>
+        <p>${p.desc}</p>
+        <div class="product-footer">
+          <div class="price">₹${p.price} <span>onwards</span></div>
+          <button class="add-btn" id="addbtn-${p.id}" onclick="addToCart(${p.id})">
+            <i class="fas fa-plus"></i> Add
+          </button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function filterProducts(cat, el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  renderProducts(cat);
+}
+
+function addToCart(id){
+  const product = products.find(p=>p.id===id);
+  const existing = cart.find(c=>c.id===id);
+  if(existing){ existing.qty++; }
+  else{ cart.push({...product, qty:1}); }
+  updateCartUI();
+  showToast(`${product.emoji} ${product.name} added!`);
+  const btn = document.getElementById('addbtn-'+id);
+  if(btn){ btn.classList.add('added'); btn.innerHTML='<i class="fas fa-check"></i> Added';
+    setTimeout(()=>{ btn.classList.remove('added'); btn.innerHTML='<i class="fas fa-plus"></i> Add'; }, 1500); }
+}
+
+function removeFromCart(id){
+  cart = cart.filter(c=>c.id!==id);
+  updateCartUI();
+}
+
+function changeQty(id, delta){
+  const item = cart.find(c=>c.id===id);
+  if(!item) return;
+  item.qty += delta;
+  if(item.qty <= 0) removeFromCart(id);
+  else updateCartUI();
+}
+
+function updateCartUI(){
+  const total = cart.reduce((s,c)=>s+c.price*c.qty, 0);
+  const count = cart.reduce((s,c)=>s+c.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  const footer = document.getElementById('cartFooter');
+  const itemsEl = document.getElementById('cartItems');
+  if(cart.length===0){
+    itemsEl.innerHTML=`<div class="cart-empty"><i class="fas fa-cookie-bite"></i><p>Your cart is empty.<br>Add something sweet!</p></div>`;
+    footer.style.display='none';
+  } else {
+    itemsEl.innerHTML = cart.map(c=>`
+      <div class="cart-item">
+        <img class="ci-img" src="${c.img}" alt="${c.name}">
+        <div class="ci-info">
+          <h4>${c.emoji} ${c.name}</h4>
+          <p>₹${c.price * c.qty}</p>
+          <div class="ci-qty">
+            <button class="qty-btn" onclick="changeQty(${c.id},-1)">−</button>
+            <span class="qty-num">${c.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${c.id},1)">+</button>
+            <button class="remove-item" onclick="removeFromCart(${c.id})"><i class="fas fa-trash-alt"></i></button>
+          </div>
+        </div>
+      </div>`).join('');
+    document.getElementById('cartTotal').textContent = '₹'+total;
+    footer.style.display='block';
+  }
+}
+
+function toggleCart(){
+  document.getElementById('cartSidebar').classList.toggle('open');
+  document.getElementById('cartOverlay').classList.toggle('open');
+}
+
+function checkoutWhatsApp(){
+  const lines = cart.map(c=>`• ${c.emoji} ${c.name} x${c.qty} = ₹${c.price*c.qty}`);
+  const total = cart.reduce((s,c)=>s+c.price*c.qty,0);
+  const msg = `Hi Sweet Cravings! 🧁 I'd like to order:\n\n${lines.join('\n')}\n\n*Total: ₹${total}*\n\nPlease confirm!`;
+  window.open('https://wa.me/916374186582?text='+encodeURIComponent(msg),'_blank');
+}
+
+/* ── ORDER FORM ── */
+function submitOrder(){
+  const n=document.getElementById('oName').value;
+  const p=document.getElementById('oPhone').value;
+  const a=document.getElementById('oAddress').value;
+  const prod=document.getElementById('oProduct').value;
+  const qty=document.getElementById('oQty').value;
+  const msg=document.getElementById('oMsg').value;
+  if(!n||!p||!a){ showToast('⚠️ Please fill required fields'); return; }
+  whatsappOrder();
+}
+
+function whatsappOrder(){
+  const n=document.getElementById('oName').value||'Customer';
+  const p=document.getElementById('oPhone').value||'Not provided';
+  const a=document.getElementById('oAddress').value||'Not provided';
+  const prod=document.getElementById('oProduct').value||'Not selected';
+  const qty=document.getElementById('oQty').value||'1';
+  const msg=document.getElementById('oMsg').value||'—';
+  const text=`Hi Sweet Cravings! 🧁 New Order Request:\n\n👤 Name: ${n}\n📞 Phone: ${p}\n📍 Address: ${a}\n🍰 Product: ${prod}\n🔢 Qty: ${qty}\n💬 Note: ${msg}\n\nPlease confirm the order!`;
+  window.open('https://wa.me/916374186582?text='+encodeURIComponent(text),'_blank');
+}
+
+/* ── TOAST ── */
+let toastTimer;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toastMsg').textContent=msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+/* ── SCROLL REVEAL ── */
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+/* ── NAVBAR SCROLL ── */
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>30);
+});
+
+/* ── MOBILE MENU ── */
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+/* ── INIT ── */
+renderProducts();
+</script>
+</body>
+</html>
